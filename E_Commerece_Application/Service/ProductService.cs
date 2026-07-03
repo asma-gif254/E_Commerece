@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using AutoMapper;
+using E_Commerece_Application.Common;
+using E_Commerece_Application.Contracts;
+using E_Commerece_Application.DTOS;
+using E_Commerece_Domain.Contract;
+using E_Commerece_Domain.Entities.Products;
+
+namespace E_Commerece_Application.Service
+{
+    public class ProductService : IProductService
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+
+        public ProductService(IUnitOfWork unitOfWork,IMapper maapper) 
+        {
+            _unitOfWork = unitOfWork;
+            _mapper = maapper;
+        }
+        public async Task<Result<IReadOnlyList<BrandDto>>> GetAllBrandsAsync(CancellationToken ct = default)
+        {
+            var brands = await _unitOfWork.GetRepository<ProductBrand, int>().GetAllAsync(ct);
+            var data =_mapper.Map<BrandDto>(brands);
+            return (Result<IReadOnlyList<BrandDto>>)Result<IReadOnlyList<BrandDto>>.Ok(data);
+
+        }
+
+        public Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<Result<IReadOnlyList<TypeDto>>> GetAllTypesAsync(CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<Result<ProductDto>> GetProductsByIdAsync(CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
