@@ -12,16 +12,11 @@ using E_Commerece_Domain.Entities.Products;
 
 namespace E_Commerece_Application.Service
 {
-    public class ProductService : IProductService
+    public class ProductService(IUnitOfWork unitOfWork, IMapper maapper) : IProductService
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
+        private readonly IUnitOfWork _unitOfWork = unitOfWork;
+        private readonly IMapper _mapper = maapper;
 
-        public ProductService(IUnitOfWork unitOfWork,IMapper maapper) 
-        {
-            _unitOfWork = unitOfWork;
-            _mapper = maapper;
-        }
         public async Task<Result<IReadOnlyList<BrandDto>>> GetAllBrandsAsync(CancellationToken ct = default)
         {
             var brands = await _unitOfWork.GetRepository<ProductBrand, int>().GetAllAsync(ct);
@@ -30,7 +25,7 @@ namespace E_Commerece_Application.Service
 
         }
 
-        public Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(CancellationToken ct = default)
+        public Task<Result<IReadOnlyList<ProductDto>>> GetProductsbyAsyncid(CancellationToken ct = default)
         {
             throw new NotImplementedException();
         }
@@ -41,6 +36,11 @@ namespace E_Commerece_Application.Service
         }
 
         public Task<Result<ProductDto>> GetProductsByIdAsync(CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<Result<ProductDto>> GetProductsByIdAsync(int id, CancellationToken ct = default)
         {
             throw new NotImplementedException();
         }

@@ -10,12 +10,12 @@ namespace E_Commerece_Application.Contracts
 {
     public interface IProductService
     {
-        Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(CancellationToken ct = default);
+        Task<Result<IReadOnlyList<ProductDto>>> GetProductsbyAsyncid(CancellationToken ct = default);
         
         Task<Result<IReadOnlyList<BrandDto>>> GetAllBrandsAsync(CancellationToken ct = default);
 
         Task<Result<IReadOnlyList<TypeDto>>> GetAllTypesAsync(CancellationToken ct = default);
        
-        Task<Result<ProductDto>> GetProductsByIdAsync(CancellationToken ct = default);
+        Task<Result<ProductDto>> GetProductsByIdAsync(int id, CancellationToken ct = default);
     }
 }

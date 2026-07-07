@@ -10,26 +10,29 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace E_Commerece_Infracstrucure.Data
-{
+namespace E_Commerece_Infracstrucure.Data;
+
+
    public static class InfrastructureServiceRegister
 
+   {
+
+   public static IServiceCollection AddInfrastructureService(
+        this IServiceCollection services,
+
+        IConfiguration configuration)
+
     {
-
-       public static IServiceCollection AddInfrastructureService(
-            this IServiceCollection services,
-            IConfiguration configuration)
-
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddDbContext<StoreDbContext>(option =>
         {
+            option.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
 
-            services.AddDbContext<StoreDbContext>(option =>
-            {
-                option.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
-
-            });
-            services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("Catalog");
-            services.AddScoped<IUnitOfWork, UnitOfWork>();
-            return services;
-        }
+        });
+        services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("Catalog");
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        return services;
     }
 }
+
+

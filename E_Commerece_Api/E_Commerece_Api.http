@@ -1,6 +1,6 @@
 @E_Commerece_Api_HostAddress = http://localhost:5029
 
-GET {{E_Commerece_Api_HostAddress}}/weatherforecast/
+GET {{E_Commerece_Api_HostAddress}}/weatherforecast/products
 Accept: application/json
 
 ###
