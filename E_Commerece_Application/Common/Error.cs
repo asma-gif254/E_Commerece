@@ -45,6 +45,10 @@ namespace E_Commerece_Application.Common
         public static Error InvalidCredentials(string code = "General. InvalidCredentials", string description = "The provided credentials")
          => new(code, description, ErrorType.InvalidCredintials);
 
+        public static implicit operator int(Error v)
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public enum ErrorType

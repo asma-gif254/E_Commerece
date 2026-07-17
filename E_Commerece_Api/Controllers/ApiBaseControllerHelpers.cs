@@ -1,5 +1,6 @@
 ﻿using E_Commerece_Application.Common;
 using Microsoft.AspNetCore.Mvc;
+using MyErrorType = E_Commerece_Application.Common.ErrorType;
 
 namespace E_Commerece_Api.Controllers
 {
@@ -8,16 +9,17 @@ namespace E_Commerece_Api.Controllers
         public static ObjectResult ToProblem(IReadOnlyList<Error> errors)
         {
             var firsterror = errors[0];
-            var statuscode = firsterror.ErrorType switch
+            int statuscode = firsterror.ErrorType switch
             {
-                ErrorType.NotFound => StatusCodes.Status404NotFound,
-                ErrorType.Validation => StatusCodes.Status400BadRequest,
-                ErrorType.Conflict => StatusCodes.Status409Conflict,
-                ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
-                ErrorType.Forbidden => StatusCodes.Status403Forbidden,
-                _ => StatusCodes.Status500InternalServerError,
+                    E_Commerece_Application.Common.ErrorType.NotFound => StatusCodes.Status404NotFound,
+                    E_Commerece_Application.Common.ErrorType.Validation => StatusCodes.Status400BadRequest,
+                    E_Commerece_Application.Common.ErrorType.Conflict => StatusCodes.Status409Conflict,
+                    E_Commerece_Application.Common.ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
+                    E_Commerece_Application.Common.ErrorType.Forbidden => StatusCodes.Status403Forbidden,
+                    _ => StatusCodes.Status500InternalServerError,
+                };
                
-            };
+            
 
             var problem = new ProblemDetails()
             {
