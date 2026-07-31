@@ -20,7 +20,7 @@ namespace E_Commerece_Application.Service
         public async Task<Result<IReadOnlyList<BrandDto>>> GetAllBrandsAsync(CancellationToken ct = default)
         {
             var brands = await _unitOfWork.GetRepository<ProductBrand, int>().GetAllAsync(ct);
-            var data =_mapper.Map<BrandDto>(brands);
+            var data = _mapper.Map<BrandDto>(brands);
             return (Result<IReadOnlyList<BrandDto>>)Result<IReadOnlyList<BrandDto>>.Ok(data);
 
         }
@@ -46,3 +46,4 @@ namespace E_Commerece_Application.Service
         }
     }
 }
+
